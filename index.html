@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#002060" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>28-Day Military Workout (PWA)</title>
+  <style>
+    :root { --brand:#002060; --text:#222; --card:#fff; --bg:#f2f5f9; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif; background: var(--bg); color: var(--text); }
+    header { background: var(--brand); color:#fff; padding: 16px; position: sticky; top:0; z-index: 10; }
+    h1 { margin:0; font-size: 20px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 12px; }
+    .card { background: var(--card); border-radius: 12px; padding: 12px; margin: 10px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .day-header { display:flex; align-items:center; justify-content: space-between; cursor:pointer; }
+    .day-title { font-weight:600; }
+    .badge { background:#e8f0ff; color:var(--brand); padding:2px 8px; border-radius: 999px; font-size: 12px; }
+    .details { display:none; margin-top: 8px; }
+    .label { font-weight:600; }
+    ul { margin: 8px 0 12px 18px; }
+    .footer { text-align:center; color:#666; padding: 24px 0; }
+    .install { background:#fff; border:1px solid #cbd6ee; padding:10px; border-radius:10px; margin: 12px; display:none; }
+    .install button { background: var(--brand); color:#fff; border:none; padding:8px 12px; border-radius:8px; }
+    nav { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+    nav button { flex:1; min-width:140px; background:#fff; border:1px solid #cbd6ee; padding:8px; border-radius:8px; color:var(--brand); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>28-Day Military Workout for Men Over 45</h1>
+  </header>
+  <div class="container">
+    <div class="install" id="installBox">
+      <p>Add this workout to your home screen for quick access—even offline.</p>
+      <button id="installBtn">Install</button>
+    </div>
+
+    <nav>
+      <button onclick="filterPhase('All')">All Days</button>
+      <button onclick="filterPhase('Foundation Strength')">Week 1</button>
+      <button onclick="filterPhase('Stamina & Core')">Week 2</button>
+      <button onclick="filterPhase('Endurance & HIIT')">Week 3</button>
+      <button onclick="filterPhase('Warrior Phase')">Week 4</button>
+    </nav>
+
+    <p class="badge">Warm-up: 5–10 min dynamic stretches (arm circles, leg swings, hip rotations)</p>
+    <p class="badge">Cool-down: 5 min static stretches (hamstrings, quads, shoulders)</p>
+
+    <div id="days"></div>
+
+    <div class="footer">Built as a PWA: works offline after first load. </div>
+  </div>
+
+  <script>
+    const plan = [{"day": "Day 1", "phase": "Foundation Strength", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups 3\u00d712", "Bodyweight squats 3\u00d715", "Plank 3\u00d730s", "Walking lunges 3\u00d710 each leg", "Brisk walk/jog 20 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 2", "phase": "Foundation Strength", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups 3\u00d712", "Bodyweight squats 3\u00d715", "Plank 3\u00d730s", "Walking lunges 3\u00d710 each leg", "Brisk walk/jog 20 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 3", "phase": "Foundation Strength", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups 3\u00d712", "Bodyweight squats 3\u00d715", "Plank 3\u00d730s", "Walking lunges 3\u00d710 each leg", "Brisk walk/jog 20 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 4", "phase": "Foundation Strength", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups 3\u00d712", "Bodyweight squats 3\u00d715", "Plank 3\u00d730s", "Walking lunges 3\u00d710 each leg", "Brisk walk/jog 20 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 5", "phase": "Foundation Strength", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups 3\u00d712", "Bodyweight squats 3\u00d715", "Plank 3\u00d730s", "Walking lunges 3\u00d710 each leg", "Brisk walk/jog 20 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 6", "phase": "Foundation Strength", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups 3\u00d712", "Bodyweight squats 3\u00d715", "Plank 3\u00d730s", "Walking lunges 3\u00d710 each leg", "Brisk walk/jog 20 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 7", "phase": "Foundation Strength", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups 3\u00d712", "Bodyweight squats 3\u00d715", "Plank 3\u00d730s", "Walking lunges 3\u00d710 each leg", "Brisk walk/jog 20 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 8", "phase": "Stamina & Core", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups w/ rotation 3\u00d710", "Reverse lunges 3\u00d712 each leg", "Mountain climbers 3\u00d720", "Side plank 3\u00d720s each side", "Cardio 25 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 9", "phase": "Stamina & Core", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups w/ rotation 3\u00d710", "Reverse lunges 3\u00d712 each leg", "Mountain climbers 3\u00d720", "Side plank 3\u00d720s each side", "Cardio 25 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 10", "phase": "Stamina & Core", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups w/ rotation 3\u00d710", "Reverse lunges 3\u00d712 each leg", "Mountain climbers 3\u00d720", "Side plank 3\u00d720s each side", "Cardio 25 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 11", "phase": "Stamina & Core", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups w/ rotation 3\u00d710", "Reverse lunges 3\u00d712 each leg", "Mountain climbers 3\u00d720", "Side plank 3\u00d720s each side", "Cardio 25 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 12", "phase": "Stamina & Core", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups w/ rotation 3\u00d710", "Reverse lunges 3\u00d712 each leg", "Mountain climbers 3\u00d720", "Side plank 3\u00d720s each side", "Cardio 25 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 13", "phase": "Stamina & Core", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups w/ rotation 3\u00d710", "Reverse lunges 3\u00d712 each leg", "Mountain climbers 3\u00d720", "Side plank 3\u00d720s each side", "Cardio 25 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 14", "phase": "Stamina & Core", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Push-ups w/ rotation 3\u00d710", "Reverse lunges 3\u00d712 each leg", "Mountain climbers 3\u00d720", "Side plank 3\u00d720s each side", "Cardio 25 min"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 15", "phase": "Endurance & HIIT", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Burpees 3\u00d78 (or step-back burpees)", "Jump squats 3\u00d712 (or regular squats)", "Breakdancers 3\u00d715", "Sit-ups 3\u00d715", "HIIT 10 rounds (30s work/30s rest)"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 16", "phase": "Endurance & HIIT", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Burpees 3\u00d78 (or step-back burpees)", "Jump squats 3\u00d712 (or regular squats)", "Breakdancers 3\u00d715", "Sit-ups 3\u00d715", "HIIT 10 rounds (30s work/30s rest)"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 17", "phase": "Endurance & HIIT", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Burpees 3\u00d78 (or step-back burpees)", "Jump squats 3\u00d712 (or regular squats)", "Breakdancers 3\u00d715", "Sit-ups 3\u00d715", "HIIT 10 rounds (30s work/30s rest)"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 18", "phase": "Endurance & HIIT", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Burpees 3\u00d78 (or step-back burpees)", "Jump squats 3\u00d712 (or regular squats)", "Breakdancers 3\u00d715", "Sit-ups 3\u00d715", "HIIT 10 rounds (30s work/30s rest)"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 19", "phase": "Endurance & HIIT", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Burpees 3\u00d78 (or step-back burpees)", "Jump squats 3\u00d712 (or regular squats)", "Breakdancers 3\u00d715", "Sit-ups 3\u00d715", "HIIT 10 rounds (30s work/30s rest)"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 20", "phase": "Endurance & HIIT", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Burpees 3\u00d78 (or step-back burpees)", "Jump squats 3\u00d712 (or regular squats)", "Breakdancers 3\u00d715", "Sit-ups 3\u00d715", "HIIT 10 rounds (30s work/30s rest)"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 21", "phase": "Endurance & HIIT", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Burpees 3\u00d78 (or step-back burpees)", "Jump squats 3\u00d712 (or regular squats)", "Breakdancers 3\u00d715", "Sit-ups 3\u00d715", "HIIT 10 rounds (30s work/30s rest)"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 22", "phase": "Warrior Phase", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Circuit: Push-ups, lunges, squats, mountain climbers (4 rounds, 45s each)", "Plank variations 3\u00d745s", "Cardio 30 min", "Optional: Resistance bands"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 23", "phase": "Warrior Phase", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Circuit: Push-ups, lunges, squats, mountain climbers (4 rounds, 45s each)", "Plank variations 3\u00d745s", "Cardio 30 min", "Optional: Resistance bands"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 24", "phase": "Warrior Phase", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Circuit: Push-ups, lunges, squats, mountain climbers (4 rounds, 45s each)", "Plank variations 3\u00d745s", "Cardio 30 min", "Optional: Resistance bands"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 25", "phase": "Warrior Phase", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Circuit: Push-ups, lunges, squats, mountain climbers (4 rounds, 45s each)", "Plank variations 3\u00d745s", "Cardio 30 min", "Optional: Resistance bands"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 26", "phase": "Warrior Phase", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Circuit: Push-ups, lunges, squats, mountain climbers (4 rounds, 45s each)", "Plank variations 3\u00d745s", "Cardio 30 min", "Optional: Resistance bands"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 27", "phase": "Warrior Phase", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Circuit: Push-ups, lunges, squats, mountain climbers (4 rounds, 45s each)", "Plank variations 3\u00d745s", "Cardio 30 min", "Optional: Resistance bands"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}, {"day": "Day 28", "phase": "Warrior Phase", "warm_up": "5\u201310 min dynamic stretches (arm circles, leg swings, hip rotations)", "workout": ["Circuit: Push-ups, lunges, squats, mountain climbers (4 rounds, 45s each)", "Plank variations 3\u00d745s", "Cardio 30 min", "Optional: Resistance bands"], "cool_down": "5 min static stretches (hamstrings, quads, shoulders)"}];
+
+    function render(days) {
+      const root = document.getElementById('days');
+      root.innerHTML = '';
+      days.forEach((day, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.setAttribute('data-phase', day.phase);
+        card.innerHTML = `
+          <div class="day-header" onclick="toggleDetails('d${i}')">
+            <div class="day-title">${day.day} — ${day.phase}</div>
+            <div class="badge">Tap to expand</div>
+          </div>
+          <div class="details" id="d${i}">
+            <div class="label">Warm-up</div>
+            <p>${day.warm_up}</p>
+            <div class="label">Workout</div>
+            <ul>
+              ${day.workout.map(x => `<li>${x}</li>`).join('')}
+            </ul>
+            <div class="label">Cool-down</div>
+            <p>${day.cool_down}</p>
+          </div>
+        `;
+        root.appendChild(card);
+      });
+    }
+
+    function toggleDetails(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+    }
+
+    function filterPhase(phase) {
+      if (phase === 'All') { render(plan); return; }
+      render(plan.filter(d => d.phase === phase));
+    }
+
+    render(plan);
+
+    // PWA install prompt handling
+    let deferredPrompt;
+    const installBox = document.getElementById('installBox');
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBox.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      // const outcome = choice.outcome;  // install dismissed/accepted (optional)
+      deferredPrompt = null;
+      installBox.style.display = 'none';
+    });
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

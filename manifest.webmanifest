@@ -1,0 +1,21 @@
+{
+  "name": "28-Day Military Workout",
+  "short_name": "Workout 28D",
+  "description": "Military-style workout calendar for men over 45 with offline support.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#002060",
+  "theme_color": "#002060",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
